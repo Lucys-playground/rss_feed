@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Gramática española</title>
+  <link>https://lucys-playground.github.io/rss_feeds/spanish-grammar/index.html</link>
+  <description>Krátká vysvětlení španělské gramatiky pro začátečníky.</description>
+  <language>cs</language>
+  <atom:link href="https://lucys-playground.github.io/rss_feeds/spanish-grammar/feed.xml" rel="self" type="application/rss+xml" />
+
+</channel>
+</rss>
