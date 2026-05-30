@@ -1,1 +1,80 @@
+name: Publish feeds
 
+on:
+  workflow_dispatch:
+    inputs:
+      publish_date:
+        description: "Volitelné datum publikace ve formátu YYYY-MM-DD"
+        required: false
+        type: string
+      rebuild_all:
+        description: "Přegenerovat všechny publikované články"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "20 3 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/**"
+      - "scripts/**"
+      - ".github/workflows/publish.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build feeds
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          PUBLISH_TZ: Europe/Prague
+          PUBLISH_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_date || '' }}
+          REBUILD_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.rebuild_all && '1' || '' }}
+        run: python scripts/build.py
+
+      - name: Commit generated files and publish state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "Publish feeds"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
