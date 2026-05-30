@@ -4,10 +4,17 @@
   xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Gramática española</title>
-  <link>https://lucys-playground.github.io/rss_feeds/spanish-grammar/index.html</link>
+  <link>https://Lucys-playground.github.io/rss_feed/spanish-grammar/index.html</link>
   <description>Krátká vysvětlení španělské gramatiky pro začátečníky.</description>
   <language>cs</language>
-  <atom:link href="https://lucys-playground.github.io/rss_feeds/spanish-grammar/feed.xml" rel="self" type="application/rss+xml" />
-
+  <atom:link href="https://Lucys-playground.github.io/rss_feed/spanish-grammar/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Ser nebo estar?</title>
+    <link>https://Lucys-playground.github.io/rss_feed/spanish-grammar/posts/ser-nebo-estar.html</link>
+    <guid isPermaLink="true">https://Lucys-playground.github.io/rss_feed/spanish-grammar/posts/ser-nebo-estar.html</guid>
+    <pubDate>Sat, 30 May 2026 02:15:00 +0000</pubDate>
+    <description><![CDATA[Krátké vysvětlení rozdílu mezi slovesy ser a estar.]]></description>
+    <content:encoded><![CDATA[<p><strong>ser</strong> často používáme pro identitu nebo vlastnost.</p><p><strong>estar</strong> často používáme pro stav nebo místo.</p><p>Ejemplos:</p><p><strong>Soy</strong> estudiante. = Jsem student/studentka.</p><p><strong>Estoy</strong> en casa. = Jsem doma.</p><p>.</p><p>.</p><p>.</p><p><strong>Česky:</strong></p><p><strong>ser</strong> říká, kdo nebo jaký někdo je.</p><p><strong>estar</strong> říká, kde někdo je nebo jak se právě cítí.</p>]]></content:encoded>
+  </item>
 </channel>
 </rss>
